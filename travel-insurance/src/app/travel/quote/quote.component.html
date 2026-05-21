@@ -1,0 +1,123 @@
+<app-header></app-header>
+
+<div class="container py-4">
+  <div class="row">
+    <!-- Left: Input Card -->
+    <div class="col-md-8 mb-4">
+      <!-- Quote Form -->
+      <form
+        #quoteForm="ngForm"
+        (ngSubmit)="submitForm(quoteForm)"
+      >
+        <div class="p-4">
+          <p class="mb-1">
+            Sum insured of <span class="text-orange fw-bold">₹7,50,000/</span> for each member
+          </p>
+
+          <!-- PAN Field -->
+          <!-- <div class="mb-3">
+            <label for="pan" class="form-label">Pan card number</label>
+            <input
+              type="text"
+              id="pan"
+              name="pan"
+              class="form-control"
+              placeholder="YMCK123C"
+              [(ngModel)]="pan"
+              [readonly]="isDataFetched"
+              [ngClass]="{ 'readonly-bg': isDataFetched }"
+              pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+              required
+              #panInput="ngModel"
+            />
+            <div class="text-danger small mt-1" *ngIf="panInput.invalid && panInput.touched">
+              <div *ngIf="panInput.errors?.['required']">PAN is required.</div>
+              <div *ngIf="panInput.errors?.['pattern']">Invalid PAN format (e.g. ABCDE1234F)</div>
+            </div>
+          </div> -->
+
+          <!-- PEP Dropdown -->
+          <div class="mb-3">
+            <label class="form-label">Are you or any of the proposal applicants a PEP?</label>
+            <select class="form-select" [(ngModel)]="isPep" name="isPep">
+              <option>No</option>
+              <option>Yes</option>
+            </select>
+          </div>
+
+          <!-- Declaration -->
+          <p class="small text-muted">
+            I hereby declare that the above details are true and I am authorized to proceed.
+          </p>
+
+          <!-- Premium Card -->
+          <div class="premium-box mt-3 d-flex justify-content-between align-items-center px-4 py-3 rounded">
+            <div class="d-flex align-items-center">
+              <img src="../assets/travelImages/quote.svg" alt="card" width="48" height="48" class="me-3" />
+              <div>
+                <h5 class="mb-1 fw-bold price-text">₹{{incomingData.pTrvPolDtls_inout.finalPremium}}</h5>
+                <a class="premium-link" (click)="openModal($event)">View premium break-up</a>
+              </div>
+            </div>
+            <button class="btn proceed-btn" (click)="proceedToPayment()">Proceed to Payment</button>
+
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right: Quote Card (always visible) -->
+    <div class="col-md-4">
+      <div class="card shadow-sm p-4 bg-gradient-orange text-white h-100">
+        <div class="d-flex align-items-center mb-3 justify-content-between">
+          <div class="myplan">
+            <img src="../assets/travelImages/myPlan.svg" alt="plan" width="80" class="p-2" />
+          </div>
+          <div id="myPlan">
+            <h6 class="mb-0">My travel plan</h6>
+            <small class="d-block">
+              Quote Reference ID:<br /><strong>{{incomingData.pRequestid_out}}</strong>
+            </small>
+          </div>
+        </div>
+        <div class="bg-white text-dark p-3 rounded">
+          <h6 class="fw-bold">Plan details</h6>
+          <ul class="list-unstyled small mt-2">
+            <li>📅 Name: {{incomingData.pTrvPartnerDtls_inout.title}} {{incomingData.pTrvPartnerDtls_inout.firstname}} {{incomingData.pTrvPartnerDtls_inout.lastname}}</li>
+            <li>🗓 Departure date: {{incomingData.pTrvPolDtls_inout.fromDate}}</li>
+            <li>🗓 Arrival date: {{incomingData.pTrvPolDtls_inout.toDate}}</li>
+            <li>🌐 Pincode: {{incomingData.pTrvPartnerDtls_inout.pincode}}</li>
+            <li>📞 Mobile: {{incomingData.pTrvPartnerDtls_inout.mobileNo}}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Premium Breakup Modal -->
+<div class="modal-backdrop-custom" *ngIf="showBreakup" (click)="closeModal()"></div>
+<div class="premium-modal" *ngIf="showBreakup">
+  <div class="modal-content-custom">
+    <button class="btn-close-modal" (click)="closeModal()">×</button>
+    <h5 class="fw-bold mb-3">Premium Breakup</h5>
+    <table class="table borderless">
+      <tbody>
+        <tr>
+          <td>Basic premium</td>
+          <td class="text-end">₹{{incomingData.pTrvPolDtls_inout.extraCol1}}</td>
+        </tr>
+        <tr>
+          <td>GST (18%)</td>
+          <td class="text-end">₹{{gstAmount}}</td>
+        </tr>
+        <tr class="border-top">
+          <th>Total Premium</th>
+          <th class="text-end">₹{{incomingData.pTrvPolDtls_inout.finalPremium}}</th>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-footer></app-footer>

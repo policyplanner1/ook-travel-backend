@@ -1,0 +1,118 @@
+<div class="container-fluid">
+  <div class="row mainrow">
+    <div class="col-12 col-md-3">
+      <div>
+        <img src="../assets/Images/pplogo.svg" alt="" />
+      </div>
+      <div class="para">
+        Policy Planner provides insurance coverage for individuals and
+        businesses, including health, term life, motor, and SME Insurance. Our
+        team ensures high-quality service and professional support to meet your
+        specific needs.
+      </div>
+    </div>
+    <div class="col-12 col-md-3 product">
+      <h4>Products</h4>
+      <ul>
+        <li *ngFor="let product of products">
+          <span (click)="toggleSubItems(product)">
+            <li
+              [ngClass]="{
+                'plus-icon': !product.expanded,
+                'minus-icon': product.expanded
+              }"
+              class="toggle-icon"
+            ></li>
+            {{ product.name }}
+          </span>
+          <ul *ngIf="product.expanded">
+            <li id="sublist" *ngFor="let subProduct of product.subProducts">
+              <a
+                [href]="subProduct.url"
+                style="text-decoration: none; color: black"
+                >{{ subProduct.name }}</a
+              >
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="col-12 col-md-3">
+      <h4>Company</h4>
+      <ul class="list-unstyled">
+        <li><a href="https://www.policyplanner.com/about-us.php"
+          >About us</a
+        ></li>
+        <li>Blogs</li>
+        <li>SiteMap</li>
+        <li>
+          <a
+            href="https://play.google.com/store/apps/details?id=com.posp.policyplanner&pli=1"
+            >Become a PoSP</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div class="col-12 col-md-3">
+      <h4>Contact Us</h4>
+      <ul class="list-unstyled">
+        <li>18001200771</li>
+        <li>7798612243</li>
+
+        <li>support&#64;policyplanner.com</li>
+        <li class="social-icons">
+          <a href="https://www.instagram.com/policyplanner.in/" target="_blank">
+            <img src="../assets/Images/insta.svg" alt="Instagram" />
+        </a>
+        <a href="https://www.youtube.com/@PolicyPlanner" target="_blank">
+            <img src="../assets/Images/youtube.svg" alt="YouTube" />
+        </a>
+        <a href="https://www.facebook.com/policyplanner.in/" target="_blank">
+            <img src="../assets/Images/facebook.svg" alt="Facebook" />
+        </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="para2">
+    <p>
+      Policyplanner is registered as a Direct Broker |
+      <b class="underlined" (click)="togglePopup()">Registration No. 747</b>,
+      Valid till 24/06/2027, License category- Direct Broker
+      <br />
+      Policy Planner Office No. B-03, KPCT Mall, Near Vishal Mega Mart, Fatima
+      Nagar, Wanawadi, Pune 411013.
+    </p>
+    <br />
+    <div class="popup" *ngIf="isPopupOpen" (click)="togglePopup()">
+      <img
+        src="../assets/Images/certificate.png"
+        alt="IRDA Certificate"
+        class="popup-image"
+      />
+    </div>
+
+    <p>
+      Disclaimer: Insurance is the subject matter of solicitation. Visitors are
+      hereby informed that their information submitted on the website may be
+      shared with insurers. The product information for comparison displayed on
+      this website is of the insurers with whom our company has an agreement.
+      Product information is authentic and solely based on the information
+      received from the Insurer.
+    </p>
+  </div>
+
+  <div class="border"></div>
+
+  <div class="last">
+    <div>
+      <b>© 2024, policyplanner.com</b>
+    </div>
+    <div class="bold">
+      <b>Terms Of Use</b>
+      <b>Privacy Policy</b>
+    </div>
+  </div>
+</div>

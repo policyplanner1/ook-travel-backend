@@ -1,0 +1,269 @@
+<app-header></app-header>
+
+<div class="container-fluid">
+  <div class="container my-4">
+
+    <!-- ✅ Loader overlay -->
+    <div class="loading-overlay" *ngIf="loading">
+      <div class="text-center">
+        <div class="spinner-border" role="status" aria-hidden="true"></div>
+        <div class="mt-3 fw-semibold">Fetching your details…</div>
+        <div class="text-muted small">This may take a few seconds.</div>
+      </div>
+    </div>
+
+    <form #panForm="ngForm" (ngSubmit)="getDetails(panForm)" novalidate>
+      <div class="row align-items-start">
+        <!-- Left: PAN Card Section -->
+        <div class="col-md-6 mb-4">
+          <div class="pan-card shadow rounded">
+            <div class="pan-input-wrapper p-3">
+              <div class="row align-items-center input_container">
+                <!-- Center: Input Fields -->
+                <div class="col-6">
+                  <!-- PAN No -->
+                  <label class="fw-bold small d-block">PAN No</label>
+                  <input type="text" name="panNo" [(ngModel)]="docNumber" class="form-control mb-1"
+                    placeholder="Enter PAN No" required pattern="[A-Z0-9]{10}"
+                    (input)="docNumber = docNumber.toUpperCase()" #panInput="ngModel" />
+                  <div *ngIf="panInput.invalid && (panInput.dirty || panForm.submitted)" class="text-danger small">
+                    <div *ngIf="panInput.errors?.['required']">PAN No is required</div>
+                    <div *ngIf="panInput.errors?.['pattern']">Must be 10 uppercase letters & numbers only</div>
+                  </div>
+
+                  <!-- DOB -->
+                  <label class="fw-bold small d-block mt-2">DOB</label>
+                  <input type="date" name="dob" [(ngModel)]="dob" class="form-control" required #dobInput="ngModel" />
+                  <div *ngIf="dobInput.invalid && (dobInput.dirty || panForm.submitted)" class="text-danger small">
+                    <div *ngIf="dobInput.errors?.['required']">Date of birth is required</div>
+                  </div>
+
+                  <!-- Phone -->
+                  <label class="fw-bold small d-block mt-2">Phone</label>
+                  <input type="tel" name="phone" [(ngModel)]="userPhone" class="form-control"
+                    placeholder="Enter Phone Number" required pattern="^[6-9]\d{9}$" maxlength="10"
+                    #phoneInput="ngModel" />
+                  <div *ngIf="phoneInput.invalid && (phoneInput.dirty || panForm.submitted)" class="text-danger small">
+                    <div *ngIf="phoneInput.errors?.['required']">Phone number is required</div>
+                    <div *ngIf="phoneInput.errors?.['pattern']">Must be a valid 10-digit number starting with 6-9</div>
+                  </div>
+
+                  <!-- Honeypot (for bots) -->
+                  <input type="text" name="website" [(ngModel)]="honeypot" style="display: none;" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="button-wrapper mt-5">
+            <!-- ✅ Disable + inline spinner while loading -->
+            <button type="submit" class="btn myDetails" [disabled]="loading">
+              <span class="spinner-border spinner-border-sm me-2" *ngIf="loading" aria-hidden="true"></span>
+              Get my details
+            </button>
+          </div>
+
+          <!-- Optional error UI -->
+          <div *ngIf="errorMsg" class="alert alert-danger mt-3">{{ errorMsg }}</div>
+        </div>
+
+        <!-- Right: Benefits Section -->
+        <div class="col-md-6">
+          <h5 class="fw-bold mb-3">Benefits of Multi-Trip cover ( Frequent Flyer)</h5>
+          <div class="benefit-box mb-3 d-flex align-items-center" *ngFor="let benefit of benefits">
+            <div class="image_container me-2">
+              <img [src]="benefit.icon" class="icon" />
+            </div>
+            <span>{{ benefit.text }}</span>
+          </div>
+        </div>
+      </div>
+    </form>
+
+
+    <!-- Travel Insurance Quote Form -->
+
+    <div *ngIf="showDetails" class="mt-5" id="detailsSection">
+      <div class="row g-4">
+        <!-- Left Column -->
+        <div class="col-md-6">
+          <!-- Name -->
+          <div class="mb-3">
+            <label class="form-label">Hi my name is</label>
+            <input type="text" class="form-control" placeholder="Enter your name" name="name" [(ngModel)]="name"
+              [readonly]="lock['name']" [ngClass]="{ 'readonly-bg': lock['name'] }" />
+          </div>
+
+          <!-- PIN -->
+          <div class="mb-3">
+            <label class="form-label">PIN Code</label>
+            <input type="text" class="form-control" placeholder="Enter PIN Code" name="pincode" [(ngModel)]="pincode"
+              [readonly]="lock['pincode']" [ngClass]="{ 'readonly-bg': lock['pincode'] }" />
+          </div>
+
+          <!-- City & State -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">City</label>
+              <input type="text" class="form-control" placeholder="City" name="city" [(ngModel)]="city"
+                [readonly]="lock['city']" [ngClass]="{ 'readonly-bg': lock['city'] }" />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">State</label>
+              <input type="text" class="form-control" placeholder="State" name="state" [(ngModel)]="state" />
+            </div>
+          </div>
+
+          <!-- Street & Building -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Street Name</label>
+              <input type="text" class="form-control" placeholder="Street Name" name="streetname"
+                [(ngModel)]="streetname" />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Building</label>
+              <input type="text" class="form-control" placeholder="Building" name="building" [(ngModel)]="building" />
+            </div>
+          </div>
+
+          <!-- Travel For -->
+          <div class="mb-3">
+            <label class="form-label">I am looking for travel insurance</label>
+            <select class="form-select" name="travelFor" [(ngModel)]="travelFor" disabled>
+              <option value="Self" selected>Self</option>
+            </select>
+          </div>
+
+
+          <!-- Dates -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Departure Date</label>
+              <input type="date" class="form-control" name="departureDate" [(ngModel)]="departureDate"
+                [readonly]="lock['departureDate']" [ngClass]="{ 'readonly-bg': lock['departureDate'] }" />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Arrival Date</label>
+              <input type="date" class="form-control" name="arrivalDate" [(ngModel)]="arrivalDate"
+                [readonly]="lock['arrivalDate']" [ngClass]="{ 'readonly-bg': lock['arrivalDate'] }" />
+            </div>
+          </div>
+
+          <!-- Trip Type -->
+          <!-- <div class="mb-3">
+            <label class="form-label">I want to insure</label>
+            <select class="form-select" name="tripType" [(ngModel)]="tripType">
+              <option value="Single Trip">Single Trip</option>
+              <option value="Multiple Trips">Multiple Trips</option>
+            </select>
+          </div> -->
+
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-md-6">
+          <!-- Contact -->
+          <div class="mb-3">
+            <label class="form-label">You can send me the quote at</label>
+            <input type="text" class="form-control" placeholder="Mobile number or Email" name="contact"
+              [(ngModel)]="contact" [readonly]="lock['contact']" [ngClass]="{ 'readonly-bg': lock['contact'] }" />
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="Enter Email" name="email" [(ngModel)]="email" />
+          </div>
+
+          <!-- Gender -->
+          <div class="mb-3">
+            <label class="form-label">Gender</label>
+            <select class="form-select" name="gender" [(ngModel)]="gender">
+              <option value="" disabled selected>Select Gender</option>
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+              <option value="O">Other</option>
+            </select>
+          </div>
+
+          <!-- DOB -->
+          <div class="mb-3">
+            <label class="form-label">My birth date is</label>
+            <input type="date" class="form-control" name="birthDate" [(ngModel)]="birthDate"
+              [readonly]="lock['birthDate']" [ngClass]="{ 'readonly-bg': lock['birthDate'] }" />
+          </div>
+
+          <!-- Marital Status -->
+          <div class="mb-3">
+            <label class="form-label">Marital Status</label>
+            <select class="form-select" name="maritalstatus" [(ngModel)]="maritalstatus">
+              <option value="" disabled selected>Select</option>
+              <option value="SINGLE">Single</option>
+              <option value="MARRIED">Married</option>
+              <option value="DIVORCED">Divorced</option>
+              <option value="WIDOWED">Widowed</option>
+            </select>
+          </div>
+
+
+          <!-- Nominee Name -->
+          <div class="mb-3">
+            <label class="form-label">Nominee Name</label>
+            <input type="text" class="form-control" placeholder="Enter Nominee Name" name="nomineename"
+              [(ngModel)]="nomineename" />
+          </div>
+
+
+
+        </div>
+      </div>
+
+      <!-- Consents -->
+      <div class="form-check mb-2">
+        <input type="checkbox" class="form-check-input" id="privacyCheck" name="agreePrivacy"
+          [(ngModel)]="agreePrivacy" />
+        <label class="form-check-label" for="privacyCheck">
+          I agree to the data Privacy policy
+        </label>
+      </div>
+
+      <div class="form-check mb-4">
+        <input type="checkbox" class="form-check-input" id="communicationCheck" name="agreeCommunication"
+          [(ngModel)]="agreeCommunication" />
+        <label class="form-check-label" for="communicationCheck">
+          I want to get my quote and policy details on
+        </label>
+      </div>
+
+      <!-- Actions -->
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn GetQuote" (click)="goTo_Quote()"
+          [disabled]="!agreePrivacy || !agreeCommunication || loading">
+          {{ loading ? 'Please wait...' : 'Get Quote' }}
+        </button>
+        <span *ngIf="isDataFetched" class="text-success small">
+          Prefilled from your profile ✔
+        </span>
+      </div>
+
+      <p class="text-muted small mt-3">
+        <strong>Note:</strong> Only Indian nationals residing in India will be eligible for the policy
+      </p>
+
+      <div *ngIf="errorMsg" class="alert alert-danger mt-3">
+        {{ errorMsg }}
+      </div>
+    </div>
+
+
+
+
+
+
+  </div>
+</div>
+
+
+
+<app-footer></app-footer>

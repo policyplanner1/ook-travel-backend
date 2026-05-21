@@ -1,0 +1,94 @@
+.bg-gradient-orange{
+    background: linear-gradient(360deg, #F37435 0%, #FFD49A 100%);
+
+}
+.text-orange{
+    color: #FF980F;
+}
+.premium-box {
+  background-color: #ffd9cc;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.price-text {
+  font-size: 1.5rem;
+  color: #000;
+}
+
+.premium-link {
+  font-size: 0.85rem;
+  color: #4b0082;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.proceed-btn {
+  background-color: #00748d;
+  color: white;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 24px;
+  transition: 0.3s ease;
+}
+
+.proceed-btn:hover {
+  background-color: #005f73;
+}
+.myplan{
+    background-color: white;
+    border-radius: 50%;
+}
+#myPlan{
+    color: #000;
+}
+.readonly-bg {
+  background-color: #f1f1f1 !important;
+}
+/* Modal styles */
+.modal-backdrop-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1040;
+}
+
+.premium-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  max-width: 500px;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 10px;
+  z-index: 1050;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  padding: 2rem;
+}
+
+.modal-content-custom h5 {
+  font-size: 1.25rem;
+}
+
+.table.borderless td,
+.table.borderless th {
+  border: none;
+  padding: 0.5rem 0;
+}
+
+.btn-close-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  font-weight: bold;
+  cursor: pointer;
+}

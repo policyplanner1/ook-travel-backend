@@ -1,0 +1,193 @@
+/* PAN Card Background Wrapper */
+.pan-input-wrapper {
+  background-image: url('../../../assets/travelImages/pan.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  border-radius: 12px;
+  min-height: 25em;
+  color: #000;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Flex Container for Inputs + QR */
+.input_container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* Input Section */
+.inputs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Input Styling */
+input.form-control {
+  font-size: 14px;
+  height: 36px;
+  width: 100%;
+  max-width: 260px;
+  border-radius: 6px;
+}
+
+/* QR Image Styling */
+.qr-img {
+  max-height: 100px;
+  max-width: 100px;
+}
+
+/* Centered Button */
+.button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+/* Button Design */
+.myDetails {
+  border-radius: 5px;
+  background-color: #006D8D;
+  color: white;
+  font-weight: bold;
+  padding: 8px 24px;
+  font-size: 21px;
+}
+
+/* Travel Benefit Icons */
+.icon {
+  width: 3em;
+  height: 3em;
+}
+
+/* Benefit Box */
+.benefit-box {
+  border: 1px solid black;
+  padding: 0.5rem;
+  gap: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Circular Orange Background for Icon */
+.image_container {
+  background-color: #FF980F;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#detailsSection {
+  background-color: #f7fdff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  border: 1px solid #FF980F;
+}
+
+.GetQuote{
+  border-radius: 5px;
+  background-color: #006D8D;
+  color: white;
+  font-weight: bold;
+  padding: 8px 24px;
+  font-size: 17px;
+}
+
+.readonly-bg {
+  background-color: #f0f0f0 !important;
+}
+
+/* 🔹 MOBILE (<768px) */
+@media (max-width: 767px) {
+  .pan-input-wrapper {
+    flex-direction: column;
+    background-size: contain;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .input_container {
+    flex-direction: column;
+    align-items: center;
+    margin-left: 0;
+    gap: 1rem;
+  }
+
+  .qr-img {
+    margin-top: 1rem;
+  }
+
+  input.form-control {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .benefit-box {
+    font-size: 14px;
+    flex-direction: row;
+  }
+}
+
+/* 🔹 TABLET & DESKTOP (≥768px) */
+@media (min-width: 768px) {
+  .input_container {
+    /* margin-left: 9rem; */
+    gap: 4rem;
+  }
+}
+
+/* 🔹 4K & VERY LARGE SCREENS (≥1600px) */
+@media (min-width: 1600px) {
+  .input_container {
+    margin-left: 10rem;
+    gap: 6rem;
+  }
+
+  .pan-input-wrapper {
+    max-width: 900px;
+    margin: auto;
+  }
+}
+
+
+/* Full-page loading overlay */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000; /* above page content */
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.loading-overlay .spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Disabled button visual */
+.myDetails[disabled] {
+  opacity: 0.8;
+  cursor: not-allowed;
+}

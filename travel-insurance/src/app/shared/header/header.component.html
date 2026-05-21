@@ -1,0 +1,134 @@
+<div class="navbar-main">
+  <img src="../../assets/hamburger.svg" alt="hamburger" class="hamburger" (click)="toggleMenu()" />
+  <div class="policy_logo mainmenu">
+    <a href="https://www.policyplanner.com/">
+    <img src="assets/PP Logo 04 2.svg" alt="policy logo" />
+
+    </a>
+  </div>
+
+  <div class="nav-group1">
+    <div class="dropdown mainmenu" (click)="toggleDropdown('individual')">
+      Individual Insurance
+      <img src="assets/Frame.svg" class="individual-product-items-with-arrow" alt="arrow" />
+      <div *ngIf="dropdownOpen['individual']" class="dropdown-content">
+        <div class="mainmenu">
+          <img src="../../assets/Group (1).svg" alt="" />
+          <a href="https://policyplanner.com/health-insurance.php">Health Insurance</a>
+        </div>
+        <div class="mainmenu">
+          <img src="../../assets/Group (2).svg" alt="" />
+          <a href="https://policyplanner.com/enquiry/term-insurance.php">Term Insurance</a>
+        </div>
+        <div class="mainmenu">
+          <img src="../../assets/Group (3).svg" alt="" />
+          <!-- <a href="https://www.policyplanner.com/Motor_Insurance/car-insurance.php">Car Insurance</a> -->
+          <a href="https://policyplanner.com/HEPH/v2/login.php?insurance=car">Car Insurance</a>
+          
+        </div>
+        <div class="mainmenu">
+          <img src="../../assets/Frame (1).svg" alt="" />
+          <!-- <a href="https://www.policyplanner.com/Motor_Insurance/bike-insurance.php">Bike Insurance</a> -->
+          <a href="https://policyplanner.com/HEPH/v2/login.php?insurance=bike">Bike Insurance</a>
+        </div>
+        <div class="mainmenu">
+          <img src="../../assets/Frame (2).svg" alt="" />
+          <a href="https://policyplanner.com/enquiry/saving-plan.php">Saving Plan</a>
+        </div>
+      </div>
+    </div>
+    <div class="mainmenu">
+      <a href="https://www.policyplanner.com/SME/">
+        Business/SME Insurance</a>
+    </div>
+    <div class="claim mainmenu"><a href="https://www.policyplanner.com/claim.php">
+        Claim Assistance</a></div>
+         <a href="https://www.policyplanner.com/about-us.php">
+        <div class="mainmenu">About Us</div>
+      </a>
+  </div>
+
+  <div class="d-flex gap-5 align-items-center">
+    <div>
+      <img src="../../assets/logos/helpline (2).png" alt="" width="32px" class="mb-1 me-1">
+      <span style="color: rgb(255, 174, 0); font-weight: 700;">
+      </span>
+
+      <span class="fw-bold">18001200771</span>
+      
+    </div>
+
+    <div class="nav-group2">
+
+      <div class="posp mainmenu">
+        <a style="color: #F37435; cursor: pointer;" (click)="goTo_signInlogIn(true)">
+          Become a PoSP
+        </a>
+      </div>
+
+      <div class="mainmenu">
+        <a style="cursor: pointer;" (click)="goTo_signInlogIn(false)">
+          <button>Login</button>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div *ngIf="menuOpen" class="mobile-view p-2">
+  <div class="mobile-view-items">
+    <div class="mobile-view-items-with-arrow">
+      <img src="../../assets/Individual.svg" alt="" />
+      <p (click)="toggleDropdown('individual')">Individual Insurance</p>
+      <img src="assets/Frame.svg" alt="arrow" (click)="toggleDropdown('individual')" />
+    </div>
+    <div *ngIf="dropdownOpen['individual']" class="mobile-dropdown-content">
+      <div class="list">
+        <img src="../../assets/Group (3).svg" alt="" />
+        <a href="https://www.policyplanner.com/Motor_Insurance/car-insurance.php">Car Insurance</a>
+      </div>
+      <div class="list">
+        <img src="../../assets/Frame (1).svg" alt="" />
+        <a href="https://www.policyplanner.com/Motor_Insurance/bike-insurance.php">Bike Insurance</a>
+      </div>
+      <div class="list">
+        <img src="../../assets/Group (1).svg" alt="" />
+        <a href="https://policyplanner.com/health-insurance.php">Health Insurance</a>
+      </div>
+      <div class="list">
+        <img src="../../assets/Group (2).svg" alt="" />
+        <a href="https://policyplanner.com/enquiry/term-insurance.php">Term Insurance</a>
+      </div>
+
+      <div class="list">
+        <img src="../../assets/Frame (2).svg" alt="" />
+        <a href="https://policyplanner.com/enquiry/saving-plan.php">Saving Plan</a>
+      </div>
+      <div class="list">
+        <img src="../../assets/Travel.svg" alt="" />
+        <a href="https://www.policyplanner.com/Motor_Insurance/bike-insurance.php">Travel Insurance</a>
+      </div>
+    </div>
+    <div class="mobile-view-items-with-arrow">
+      <img src="../../assets/Business.svg" alt="" />
+      <a href="https://www.policyplanner.com/SME/">
+        <p>Business/SME Insurance</p>
+      </a>
+    </div>
+    <div class="mobile-view-items-with-arrow">
+      <img src="../../assets/Claim.svg" class="listtext" alt="" />
+      <a href="https://www.policyplanner.com/claim.php">
+        <p class="claimAssistant">Claim Assistant</p>
+      </a>
+    </div>
+    <div class="mobile-view-items-with-arrow">
+      <img src="../../assets/Abbout_us.svg" class="listtext" alt="" />
+      <a href="https://www.policyplanner.com/about-us.php">
+        <p>About Us</p>
+      </a>
+    </div>
+  </div>
+</div>
+<!-- </div> -->

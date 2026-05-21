@@ -1,0 +1,118 @@
+:root {
+  --bg: #0e1013;
+  --card: #12161c;
+  --muted: #8a93a3;
+  --line: #212734;
+  --accent: #4f8cff;
+  --accent-2: #00b894;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.policy-wrap {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(79,140,255,.15), transparent),
+    radial-gradient(900px 500px at 110% 10%, rgba(0,184,148,.12), transparent),
+    var(--bg);
+  color: #e8edf5;
+}
+
+/* HERO */
+.hero { padding: 48px 0 16px; }
+.hero-inner .status-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,184,148,.12); color: #aaf1e4;
+  padding: 6px 10px; border: 1px solid rgba(0,184,148,.25);
+  border-radius: 999px; font-size: 12px;
+}
+.status-badge svg { fill: #19d7b5; }
+.title { margin: 14px 0 6px; font-weight: 700; font-size: clamp(24px, 3vw, 34px); }
+.subtitle { color: var(--muted); margin: 0 0 16px; }
+
+.quick-ids { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #10151c; border: 1px solid #1c2330; border-radius: 12px; padding: 8px 12px;
+}
+.chip span { color: var(--muted); font-size: 12px; }
+.chip strong { letter-spacing: .2px; }
+.chip-btn {
+  border: 1px solid #2a3344; background: #10151c; color: #bcd3ff;
+  border-radius: 8px; padding: 4px 8px; cursor: pointer;
+}
+.chip-btn:hover { background: #0c1117; }
+
+.btn-download{
+    background-color: #006D8D;
+    color: white;
+}
+/* GRID */
+.content-grid {
+  display: grid; grid-template-columns: 1.6fr .9fr; gap: 18px; padding-bottom: 96px;
+}
+@media (max-width: 992px) { .content-grid { grid-template-columns: 1fr; } }
+
+/* CARDS */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.card-body { padding: 18px 18px; }
+.policy-card .brand-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-logo {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 12px; background: linear-gradient(135deg,#4f8cff, #00b894);
+  font-weight: 800; letter-spacing: 1px;
+}
+.brand-meta h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.brand-meta .muted { margin: 0; color: var(--muted); font-size: 13px; }
+.amount .muted { margin: 0; color: var(--muted); font-size: 12px; }
+.amount h3 { margin: 2px 0 0; font-size: 22px; }
+
+/* DETAILS GRID */
+.grid-2 {
+  display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin: 12px 0 4px;
+}
+@media (max-width: 576px) { .grid-2 { grid-template-columns: 1fr; } }
+.label { color: var(--muted); font-size: 12px; margin: 0 0 4px; }
+.value { font-weight: 600; letter-spacing: .2px; }
+.status.ok { color: #8ef7e6; }
+
+/* ACTIONS */
+.action-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 8px; }
+.btn { border-radius: 10px; padding: 10px 14px; font-weight: 600; letter-spacing: .2px; }
+.btn-icon { margin-right: 6px; }
+
+/* SIDE PANEL */
+.side-title { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+.timeline { list-style: none; padding-left: 0; margin: 0; }
+.timeline li {
+  display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start;
+  padding: 8px 0; border-left: 2px dashed #293142; margin-left: 9px;
+}
+.timeline li .dot {
+  width: 14px; height: 14px; border-radius: 50%; background: #4f8cff; margin-left: -8px; margin-top: 2px;
+}
+.timeline li.done .dot { background: #00b894; }
+.timeline li.active .dot { box-shadow: 0 0 0 6px rgba(79,140,255,.15); }
+.tiny { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.bullets { margin: 0; padding-left: 16px; }
+.bullets li { margin-bottom: 6px; color: #c9d4e7; }
+
+/* STICKY ACTIONS (mobile) */
+.sticky-actions {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+  padding: 10px; background: rgba(14,16,19,.75); backdrop-filter: blur(10px);
+  border-top: 1px solid #1b2230;
+}
+@media (min-width: 768px) { .sticky-actions { display: none; } }
+
+/* TOAST */
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: 88px; background: #0f1520; border: 1px solid #283248; color: #d7e3ff;
+  padding: 10px 14px; border-radius: 10px; opacity: 0; pointer-events: none; transition: .25s ease;
+}
+.toast.show { opacity: 1; pointer-events: auto; }
