@@ -15,6 +15,8 @@ const BASE_SELECT = `
     p.no_of_days,
     p.premium,
     p.product,
+    p.lead_type,
+    p.document_path,
     p.quote_details,
     p.traveller_details,
     p.payment,
@@ -37,23 +39,33 @@ const safeParse = (value) => {
 
 const ensureTable = async () => {
   if (!tableReadyPromise) {
-    tableReadyPromise = db.execute(`
-      CREATE TABLE IF NOT EXISTS ${TABLE_NAME} (
-        id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-        uuid VARCHAR(100) NULL,
-        agent_id INT NULL,
-        no_of_days INT NULL,
-        premium DECIMAL(12,2) NOT NULL DEFAULT 0.00,
-        product VARCHAR(255) NULL,
-        quote_details LONGTEXT NULL,
-        traveller_details LONGTEXT NULL,
-        payment LONGTEXT NULL,
-        invoice_pdf LONGTEXT NULL,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        INDEX idx_${TABLE_NAME}_uuid (uuid)
-      )
-    `);
+    tableReadyPromise = (async () => {
+      await db.execute(`
+        CREATE TABLE IF NOT EXISTS ${TABLE_NAME} (
+          id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+          uuid VARCHAR(100) NULL,
+          agent_id INT NULL,
+          no_of_days INT NULL,
+          premium DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+          product VARCHAR(255) NULL,
+          lead_type VARCHAR(50) NULL DEFAULT 'individual',
+          document_path VARCHAR(500) NULL,
+          quote_details LONGTEXT NULL,
+          traveller_details LONGTEXT NULL,
+          payment LONGTEXT NULL,
+          invoice_pdf LONGTEXT NULL,
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+          INDEX idx_${TABLE_NAME}_uuid (uuid)
+        )
+      `);
+
+      await db.execute(`
+        ALTER TABLE ${TABLE_NAME}
+          ADD COLUMN IF NOT EXISTS lead_type VARCHAR(50) NULL DEFAULT 'individual',
+          ADD COLUMN IF NOT EXISTS document_path VARCHAR(500) NULL
+      `);
+    })();
   }
 
   await tableReadyPromise;
@@ -79,6 +91,8 @@ exports.createPolicyIssue = async ({
   noOfDays,
   premium,
   product,
+  leadType,
+  documentPath,
   quoteDetails,
   travellerDetails,
   payment,
@@ -86,14 +100,16 @@ exports.createPolicyIssue = async ({
   await ensureTable();
 
   const [result] = await db.execute(
-    `INSERT INTO ${TABLE_NAME} (uuid, agent_id, no_of_days, premium, product, quote_details, traveller_details, payment)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO ${TABLE_NAME} (uuid, agent_id, no_of_days, premium, product, lead_type, document_path, quote_details, traveller_details, payment)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       uuid || null,
       agentId ?? null,
       noOfDays ?? null,
       premium,
       product || null,
+      leadType || 'individual',
+      documentPath || null,
       quoteDetails ? JSON.stringify(quoteDetails) : null,
       travellerDetails ? JSON.stringify(travellerDetails) : null,
       payment ? JSON.stringify(payment) : null,

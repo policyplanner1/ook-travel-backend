@@ -31,7 +31,7 @@ const validateCkycData = async (encryptedPayload) => {
 
     try {
         const response = await axios.post(CKYC_VALIDATE_URL, payload, { headers: { 'Content-Type': 'application/json', BusinessCorelationId, Auth } });
-        console.log('*******************CKYC Validation API Response:', response.data);
+        // console.log('*******************CKYC Validation API Response:', response.data);
         return response.data;
     } catch (error) {
         console.error('Error validating CKYC data:', error);
@@ -49,7 +49,7 @@ const decryptCkycData = async (encryptedPayload) => {
 
     try {
 
-        console.log('Decrypting CKYC data with payload:',CKYC_DECRYPT_URL, payload); // Log the payload being sent for decryption
+        // console.log('Decrypting CKYC data with payload:',CKYC_DECRYPT_URL, payload); // Log the payload being sent for decryption
         const response = await axios.post(CKYC_DECRYPT_URL, payload, { headers: { 'Content-Type': 'application/json' } });
         return response.data;
     } catch (error) {
@@ -81,17 +81,17 @@ exports.processCkyc = async (UUID, userId, angularPayload) => {
 
         // Step 4: Encrypt CKYC data
         const encryptedData = await encryptCkycData(updatedCkycJson);
-        console.log('Encrypted CKYC Data:', encryptedData);
+        // console.log('Encrypted CKYC Data:', encryptedData);
 
         // Step 5: Validate the CKYC data with the second API
         const validationResponse = await validateCkycData(encryptedData.payload);
-        console.log('Validation Response:', validationResponse);
+        // console.log('Validation Response:', validationResponse);
 
         // Step 6: Decrypt the CKYC data to get the final response
         const decryptedResponse = await decryptCkycData(validationResponse.payload);
         const ckycData = JSON.parse(decryptedResponse.data);
 
-        console.log('CKYC Response:', ckycData);
+        // console.log('CKYC Response:', ckycData);
 
         // Step 7: Save all the request and response data into the database
         const travelData = {

@@ -5,6 +5,7 @@ exports.savePolicyIssue = async (req, res) => {
     const result = await policyIssueService.savePolicyIssue({
       ...req.body,
       agent_id: req.session?.agent?.id ?? req.body.agent_id ?? null,
+      file: Array.isArray(req.files) ? req.files[0] ?? null : null,
     });
 
     return res.status(201).json({

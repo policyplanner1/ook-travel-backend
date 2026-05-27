@@ -2,7 +2,7 @@ const router = require('express').Router();
 const policyIssueController = require('../controllers/policyIssueController');
 const policyIssueUpload = require('../utils/policyIssueUpload');
 
-router.post('/save', policyIssueController.savePolicyIssue);
+router.post('/save', policyIssueUpload.any(), policyIssueController.savePolicyIssue);
 router.post('/bulk', policyIssueUpload.any(), policyIssueController.saveBulkDocument);
 router.get('/bulk/all', policyIssueController.getAllBulkDocuments);
 router.patch('/payment/:id', policyIssueController.updatePayment);

@@ -1,4 +1,5 @@
 const agentService = require('../services/agentService');
+const { sendOnboardingCertificate } = require('../services/mailService');
 
 const formatProfilePictureResponse = (record) => ({
   id: record.id,
@@ -14,10 +15,25 @@ exports.saveBankDetails = async (req, res) => {
       agent_id: req.session?.agent?.id ?? req.body.agent_id ?? null,
     });
 
+    let emailStatus = 'skipped';
+    if (record?.email) {
+      try {
+        await sendOnboardingCertificate({
+          to: record.email,
+          agentName: record.full_name,
+          agentId: record.id,
+        });
+        emailStatus = 'sent';
+      } catch {
+        emailStatus = 'failed';
+      }
+    }
+
     return res.status(200).json({
       ok: true,
       message: 'Bank details saved successfully',
       data: record,
+      certificateEmail: emailStatus,
     });
   } catch (error) {
     const statusCode = error.message === 'Agent not found' ? 404 : 400;

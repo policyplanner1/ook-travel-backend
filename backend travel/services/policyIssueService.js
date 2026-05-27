@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 const PDFDocument = require('pdfkit');
 const policyIssueModel = require('../models/policyIssueModel');
-const { sendPolicyMail } = require('./mailService');
+const { sendPolicyMail, sendBulkLeadMail } = require('./mailService');
 
 const generateTenDigitUUID = () => String(crypto.randomInt(1000000000, 10000000000));
 
@@ -97,11 +97,15 @@ const buildInvoicePdfBase64 = async ({ issueRecord, allRecords }) => new Promise
   doc.text(`Mobile: ${mobile}`);
   doc.moveDown();
 
+  const travellers = travellerDetails.travellers;
+  const numberOfTravellers = travellers?.Adults ?? travellers?.adults ?? null;
+
   doc.fontSize(14).text('Trip Details');
   doc.fontSize(11);
   doc.text(`Travel Start Date: ${formatDateValue(fromDate)}`);
   doc.text(`Travel End Date: ${formatDateValue(toDate)}`);
   doc.text(`Number of Days: ${issueRecord.no_of_days ?? 'N/A'}`);
+  doc.text(`Number of Travellers: ${numberOfTravellers ?? 'N/A'}`);
   doc.moveDown();
 
   doc.fontSize(14).text('Payment Summary');
@@ -176,6 +180,7 @@ const sendPolicyMailForRecord = async ({ record, travellerDetails, quoteDetails 
   const mailInfo = await sendPolicyMail({
     to,
     customerName,
+    agentId: record.agent_id || null,
     policyNumber: record.uuid,
     uuid: record.uuid,
     pdfBuffer,
@@ -213,19 +218,35 @@ exports.savePolicyIssue = async (payload) => {
     no_of_days: noOfDays,
     premium,
     product,
+    lead_type: leadType,
+    file,
     quoteDetails,
     travellerDetails,
     payment,
   } = payload;
+
+  const parseIfString = (value) => {
+    if (typeof value === 'string') {
+      try { return JSON.parse(value); } catch { return value; }
+    }
+    return value;
+  };
+
+  const parsedTravellerDetails = parseIfString(travellerDetails);
+  const parsedQuoteDetails = parseIfString(quoteDetails);
+  const parsedPayment = parseIfString(payment);
 
   const numericPremium = Number(premium);
   if (!Number.isFinite(numericPremium) || numericPremium < 0) {
     throw new Error('premium must be a valid number greater than or equal to 0');
   }
 
-  if (!travellerDetails || typeof travellerDetails !== 'object') {
+  if (!parsedTravellerDetails || typeof parsedTravellerDetails !== 'object') {
     throw new Error('travellerDetails is required and must be an object');
   }
+
+  const resolvedLeadType = leadType || 'individual';
+  const documentPath = file ? `/uploads/policy-issue/bulk/${file.filename}` : null;
 
   const finalUUID = await resolveUUID(uuid);
   const numericAgentId = agentId == null || agentId === '' ? null : Number(agentId);
@@ -240,20 +261,46 @@ exports.savePolicyIssue = async (payload) => {
     noOfDays: noOfDays ?? null,
     premium: numericPremium.toFixed(2),
     product,
-    quoteDetails: quoteDetails || null,
-    travellerDetails,
-    payment: payment || null,
+    leadType: resolvedLeadType,
+    documentPath,
+    quoteDetails: parsedQuoteDetails || null,
+    travellerDetails: parsedTravellerDetails,
+    payment: parsedPayment || null,
   });
 
   const record = await policyIssueModel.getPolicyIssueById(insertId);
   let emailStatus;
 
   try {
-    emailStatus = await sendPolicyMailForRecord({
-      record,
-      travellerDetails,
-      quoteDetails,
-    });
+    if (resolvedLeadType === 'bulk') {
+      const to = extractEmailAddress({ travellerDetails: parsedTravellerDetails, quoteDetails: parsedQuoteDetails });
+      if (!to) {
+        emailStatus = { sent: false, skipped: true, reason: 'Customer email address not found' };
+      } else {
+        const numberOfTravellers = parsedTravellerDetails?.travellers?.Adults
+          ?? parsedTravellerDetails?.travellers?.adults
+          ?? null;
+        const bulkPdfBuffer = await getPolicyPdfBuffer(record.uuid);
+        const mailInfo = await sendBulkLeadMail({
+          to,
+          agentName: record.agent_name || null,
+          agentId: record.agent_id || null,
+          fileName: file ? (file.originalname || file.filename) : null,
+          documentPath,
+          uploadDate: record.created_at,
+          uuid: record.uuid,
+          numberOfTravellers,
+          pdfBuffer: bulkPdfBuffer,
+        });
+        emailStatus = { sent: true, skipped: false, to, messageId: mailInfo.messageId || null };
+      }
+    } else {
+      emailStatus = await sendPolicyMailForRecord({
+        record,
+        travellerDetails: parsedTravellerDetails,
+        quoteDetails: parsedQuoteDetails,
+      });
+    }
   } catch (error) {
     emailStatus = {
       sent: false,

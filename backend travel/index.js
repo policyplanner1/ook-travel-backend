@@ -5,6 +5,8 @@ const express = require('express');
 const cors = require('cors');
 const session = require('express-session');
 const path = require('path');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./swagger');
 
 // Your routes
 // const quoteRoutes = require('./routes/quoteRoutes');
@@ -29,6 +31,8 @@ const allowedOrigins = [
   'http://127.0.0.1:4200',
   'https://policyplanner.com',
   'https://www.policyplanner.com',
+  'https://mps-satai.in',
+  'http://localhost:3000'
 ];
 
 app.use(
@@ -94,6 +98,11 @@ app.use(
 
 // Health check
 app.get('/health', (_req, res) => res.status(200).json({ ok: true }));
+
+// Swagger API docs
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+  customSiteTitle: 'Travel Insurance API Docs',
+}));
 
 // Views (optional)
 app.set('view engine', 'ejs');
