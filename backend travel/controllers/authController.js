@@ -4,7 +4,7 @@ const { hashPassword, verifyPassword } = require('../utils/authUtil');
 const { sendWelcomeEmail } = require('../utils/mailer');
 
 const normalizeEmail = (email = '') => email.trim().toLowerCase();
-const normalizePhone = (phoneNumber = '') => phoneNumber.replace(/\D/g, '');
+const normalizePhone = (phoneNumber = '') => String(phoneNumber).replace(/\D/g, '');
 
 const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 const isValidPhone = (phoneNumber) => /^\d{10,15}$/.test(phoneNumber);

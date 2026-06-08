@@ -75,13 +75,26 @@ exports.cachePolicyByUUID = async (req, res) => {
 };
 
 // GET /policy/download/:uuid
+// Serves PDF from DB cache; if not cached, fetches from external API first then serves
 exports.downloadPolicyByUUID = async (req, res) => {
   const { uuid } = req.params;
   try {
     let b64 = await getPolicyResByUUID(uuid);
+
     if (!b64) {
-      return res.status(404).json({ ok: false, error: 'Policy not cached yet. Hit /policy/fetch/:uuid first.' });
+      // Not cached — read payment_res to get policyNo, then fetch from BAGIC
+      const paymentResRaw = await getPaymentResByUUID(uuid);
+      const paymentRes = safeParse(paymentResRaw);
+      if (!paymentRes) return res.status(404).json({ ok: false, error: 'payment_res not found for this UUID' });
+
+      const policyNo = extractPolicyNo(paymentRes);
+      if (!policyNo) return res.status(422).json({ ok: false, error: 'Policy number not found in payment response' });
+
+      const token = await getBagicToken();
+      b64 = await fetchPolicyPdfBase64(policyNo, token);
+      await updatePolicyResByUUID(uuid, b64);
     }
+
     // Strip any data URL prefix if present
     b64 = b64.replace(/^data:application\/pdf;base64,/, '');
     const pdfBuf = Buffer.from(b64, 'base64');
@@ -90,7 +103,8 @@ exports.downloadPolicyByUUID = async (req, res) => {
     res.setHeader('Content-Disposition', 'attachment; filename="policy.pdf"');
     return res.status(200).send(pdfBuf);
   } catch (err) {
-    console.error('downloadPolicyByUUID:', err.message);
-    res.status(500).json({ ok: false, error: 'Failed to download policy', details: err.message });
+    console.error('downloadPolicyByUUID:', err?.response?.data || err.message);
+    const status = err?.response?.status || 500;
+    res.status(status).json({ ok: false, error: 'Failed to download policy', details: err.message });
   }
 };

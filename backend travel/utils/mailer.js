@@ -1,13 +1,13 @@
 const nodemailer = require('nodemailer');
 
-console.log('[Mailer] SMTP config:', {
-  host: process.env.SMTP_HOST,
-  port: process.env.SMTP_PORT,
-  secure: process.env.SMTP_SECURE,
-  user: process.env.SMTP_USER,
-  from: process.env.MAIL_FROM,
-  passSet: !!process.env.SMTP_PASS,
-});
+// console.log('[Mailer] SMTP config:', {
+//   host: process.env.SMTP_HOST,
+//   port: process.env.SMTP_PORT,
+//   secure: process.env.SMTP_SECURE,
+//   user: process.env.SMTP_USER,
+//   from: process.env.MAIL_FROM,
+//   passSet: !!process.env.SMTP_PASS,
+// });
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,

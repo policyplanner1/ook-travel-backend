@@ -4,7 +4,7 @@ module.exports = {
     
     
     CKYC_ENCRYPT_URL: 'https://policyplanner.com/api/encrypt',
-    CKYC_VALIDATE_URL: 'https://htapi.preprod.bajajgeneral.com/csckyc/validateCkycDetails',
+    CKYC_VALIDATE_URL: 'https://api.uat.bajajgeneral.com/csckyc/validateCkycDetails',
     BusinessCorelationId: '36c18e93-ac17-4990-8451-e1929f42ea88',
     Auth: 'Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJLWUNfV1NfQlJPS0VSIiwiaWF0IjoxNzU0MDQ3NjM3LCJleHAiOjE3NTQwNDk0Mzd9.297GiZieX3FQOH_iqyjCViVJyZ07mhmiHHGlUo9X_cSQbGozSk9E7801308mBuh8cCXIwhh4xdUzRACP7PGkIg',
     CKYC_DECRYPT_URL: 'https://policyplanner.com/api/decrypt',

@@ -40,11 +40,10 @@ export class TravelServiceService {
     return this.http.get(`${this.baseUrl}policy/fetch/${encodeURIComponent(uuid)}`);
   }
 
-downloadPolicyPdf(uuid: string) {
-  return this.http.get(`/api/policy/download/${uuid}`, {
-    observe: 'response',
-    responseType: 'blob'
-  });
-
-}
+  downloadPolicyPdf(uuid: string) {
+    return this.http.get(`${this.baseUrl}policy/download/${uuid}`, {
+      observe: 'response',
+      responseType: 'blob'
+    });
+  }
 }

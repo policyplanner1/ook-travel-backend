@@ -25,7 +25,7 @@ export class PolicyDownloadComponent implements OnInit, OnDestroy {
   private toastTimer?: any;
   private subs = new Subscription();
 
-  private readonly USE_TEST_RESPONSE = false; // <- ensure real APIs run
+  private readonly USE_TEST_RESPONSE = true; // <- ensure real APIs run
 
   constructor(
     private route: ActivatedRoute,
